@@ -127,7 +127,11 @@ Config::Config(void * systemData)
 		mDoesNeedLargeButtons = true;
 	}
 #else
+#ifdef HC1_BASEDIR
+	mBasePath       = std::string{HC1_BASEDIR} + "/";
+#else
 	mBasePath       = "./";
+#endif
 	mPathMedia      = "media/";
     mPathUserData   = mPathMedia + "userdata/";
     mPathGhosts     = "ghosts/";
@@ -152,12 +156,11 @@ Config::~Config()
 
 void Config::Init(const char *argv0_)
 {
-#ifndef __ANDROID__
-    char cwd[MAXPATHLEN];
+#if !defined(__ANDROID__) && !defined(HC1_BASEDIR)
 #if defined(_MSC_VER)
-    _getcwd(cwd, MAXPATHLEN);
+    char cwd[MAXPATHLEN] = _getcwd(cwd, MAXPATHLEN);
 #else
-	getcwd(cwd, MAXPATHLEN);
+    char* cwd = get_current_dir_name();
 #endif
     if ( argv0_ )
     {
@@ -176,6 +179,7 @@ void Config::Init(const char *argv0_)
         LOG.InfoLn("BasePath: ", mBasePath.c_str());
     }
 #endif
+	printf("BasePath: %s\n", mBasePath.c_str());
 }
 
 // given a complete filename with path make a path that is relative to the media dir

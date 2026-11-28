@@ -1,0 +1,10 @@
+[submodule "libs/irrlicht"]
+	path = libs/irrlicht
+	url = https://gitlab.com/pgimeno/irrlicht-mirror
+[submodule "libs/irrlicht_ogl-es"]
+	path = libs/irrlicht_ogl-es
+	url = https://gitlab.com/pgimeno/irrlicht-mirror
+	branch = ogl-es
+[submodule "assets"]
+	path = assets
+	url = https://github.com/mzeilfelder/media_hc1
